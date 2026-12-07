@@ -6,7 +6,7 @@ Tested up to: 7.0
 Requires PHP: 8.1
 WC requires at least: 8.5
 WC tested up to: 10.9
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,11 @@ No. It's off by default, and while it's off there's no Purchasing menu item and 
 
 == Changelog ==
 
+= 2.1.0 =
+* New: Profitability reports (BOM & Stock → Reports → Profitability) by product, by order, and as a trailing-12-month trend, with CSV export and REST routes. Revenue is net of refunds; lines with no recorded cost are counted separately, never as $0.
+* New: each made-to-order or manufactured order line's unit cost is recorded once, at the moment stock is reduced, so later component price changes never rewrite past profit.
+* Build tooling refresh (Node 24 for release builds, updated dev dependencies). No change to how the plugin's admin screens behave.
+
 = 2.0.0 =
 * Renamed the plugin (and its plugin slug/folder) to "PoorVida BOM & Stock Manager" / `pv-bom-stock`, to comply with WordPress.org's trademark policy on the word "WooCommerce" and its "wc" abbreviation ahead of a possible future wordpress.org submission. This is a breaking change: WordPress cannot auto-update across a folder rename, so existing 1.0.x installs must deactivate/delete the old `wc-bom-stock` plugin and install this version fresh from the Releases page — all data is stored in custom database tables and product/order meta, none of it tied to the plugin folder name, so nothing is lost by doing this.
 * Fixed the plugin's text domain to match its new slug (`pv-bom-stock`), correcting a translation-loading mismatch flagged by the WordPress Plugin Check tool.
@@ -98,6 +103,9 @@ No. It's off by default, and while it's off there's no Purchasing menu item and 
 * Initial public release: BOM editor, order consumption/restoration, buildable stock, Component Inventory screen, Manufacture Orders, nested BOMs (manufactured sub-assemblies usable as components in other recipes), reports, CSV import/export, REST API, WP-CLI commands, low-stock digest, BOM-derived weight/surcharges, HPOS compatibility, WooCommerce Cost of Goods Sold integration, optional vendors & purchase orders, and a full in-app documentation/training Guide with contextual help on every screen.
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+Adds one new database table (order-line cost snapshots), created automatically on update. Safe to update directly from 2.0.0. Profitability reports cover orders placed after the update; earlier orders have no recorded cost.
 
 = 2.0.0 =
 Breaking: plugin renamed to PoorVida BOM & Stock Manager (slug pv-bom-stock). Deactivate and delete the old wc-bom-stock plugin, then install this version fresh from the Releases page — no data is lost (it lives in the database, not the plugin folder), but WordPress cannot auto-update across this rename.
