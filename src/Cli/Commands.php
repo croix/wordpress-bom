@@ -67,7 +67,6 @@ final class Commands {
 				$removed = $sample_data->remove();
 			} catch ( \RuntimeException $e ) {
 				WP_CLI::error( $e->getMessage() );
-				return;
 			}
 			WP_CLI::log( sprintf( 'Removed %d previously installed sample product(s).', $removed ) );
 		}
@@ -76,7 +75,6 @@ final class Commands {
 			$result = $sample_data->install();
 		} catch ( \RuntimeException $e ) {
 			WP_CLI::error( $e->getMessage() . ' Use --reset to reinstall.' );
-			return;
 		}
 
 		WP_CLI::success(
@@ -455,13 +453,11 @@ final class Commands {
 		$file = $args[0] ?? '';
 		if ( '' === $file || ! file_exists( $file ) ) {
 			WP_CLI::error( sprintf( 'File not found: %s', '' !== $file ? $file : '(none given)' ) );
-			return;
 		}
 
 		$content = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- CLI reading a locally-supplied file path, not a remote/user-facing request.
 		if ( false === $content ) {
 			WP_CLI::error( sprintf( 'Could not read file: %s', $file ) );
-			return;
 		}
 
 		$result = ( new BomCsv( new BomRepository() ) )->import( $content, get_current_user_id() );
