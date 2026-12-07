@@ -154,6 +154,16 @@ All currently-spec'd phases are now complete. Update this checklist if new scope
 
 Append a dated entry each session (newest on top). Don't rewrite history — if a decision changes, add a new entry noting the change, and update BUILD_PLAN.md §10/§11 if it's a scope-level decision.
 
+### 2026-12-07 — Dependency modernisation Wave 2: tooling majors
+
+`@wordpress/scripts` 28 → 37, `@wordpress/env` 10 → 12 (`package-lock.json` regenerated from scratch — npm couldn't resolve the new vitest/vite peer tree on top of the old lock). `npm audit` 95 → 19 (0 critical); the remaining 19 are transitive inside the latest scripts/env releases. A clean `assets/build` rebuild is **byte-identical** to the 28.6.0 build (both use webpack 5.113, the automatic JSX runtime and the same browserslist output), so `assets/build` didn't change.
+
+Composer: `yoast/phpunit-polyfills` 2 → 4, `php-stubs/woocommerce-stubs` 8.9 → 11.3, `php-stubs/wp-cli-stubs` 2.12 → 3.0. wp-cli-stubs 3 types `WP_CLI::error()` as never-returning, so PHPStan flagged four `return;` lines after it in `Cli\Commands` as dead code; removed.
+
+**PHPUnit stays on 9.6 — 10 is blocked by WordPress, not by this plugin.** Tried it: all 73 tests error in WP core's own `WP_UnitTestCase_Base::expectDeprecated()`, which calls `PHPUnit\Util\Test::parseTestMethodAnnotations()` (removed in PHPUnit 10). wordpress-develop trunk (7.3) still targets PHPUnit ≤ 9 (`yoast/phpunit-polyfills ^1.1`). Revisit when WP core's test library supports PHPUnit 10+. Polyfills 4.x skips PHPUnit 10 entirely (`^7.5 || ^8 || ^9 || ^11 || ^12`), which is fine while we stay on 9.6.
+
+Possibly relevant to the "`wp-env start` silently stalls" gotcha in the quickstart: `@wordpress/env` 11.8.0 replaced `extract-zip` to fix a silent hang on Node 24.16 when downloading zip plugin sources, which matches that symptom. Not yet confirmed by a fresh `wp-env start`.
+
 ### 2026-08-16 — Phase 11 complete: order-time cost snapshot & profitability reports, verified end-to-end
 
 Built the full §5.15 spec from the same-day spec entry below, then verified live. This closes out every currently-spec'd phase.
