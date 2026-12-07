@@ -6,7 +6,7 @@ Tested up to: 7.0
 Requires PHP: 8.1
 WC requires at least: 8.5
 WC tested up to: 10.9
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,9 @@ Yes. Enable WooCommerce's Cost of Goods Sold feature and check "Cost of Goods So
 No. It's off by default, and while it's off there's no Purchasing menu item and nothing else in the plugin changes — keep receiving/counting/adjusting stock manually exactly as before. Turn it on (BOM & Stock → Settings) whenever you want to track who you order components from and what's on its way; turning it back off hides the section again without losing any of its data.
 
 == Changelog ==
+
+= 2.1.1 =
+* Maintenance: build tooling updated (@wordpress/scripts 37, @wordpress/env 12) and the admin screens' scripts rebuilt with it. No change to features or data.
 
 = 2.1.0 =
 * New: Profitability reports (BOM & Stock → Reports → Profitability) by product, by order, and as a trailing-12-month trend, with CSV export and REST routes. Revenue is net of refunds; lines with no recorded cost are counted separately, never as $0.
