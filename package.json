@@ -1,7 +1,7 @@
 {
     "name": "pv-bom-stock",
     "private": true,
-    "version": "2.1.0",
+    "version": "2.1.1",
     "scripts": {
         "start": "wp-scripts start",
         "build": "wp-scripts build",
