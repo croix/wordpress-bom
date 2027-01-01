@@ -16,10 +16,10 @@
         "docs:screenshots": "node bin/capture-docs-screenshots.mjs"
     },
     "devDependencies": {
-        "@babel/runtime": "^8.0.0",
-        "@wordpress/env": "^12.3.0",
+        "@babel/runtime": "^8.1.8",
+        "@wordpress/env": "^12.4.1",
         "@wordpress/scripts": "^37.3.0",
-        "playwright": "^1.62.1",
+        "playwright": "^1.66.1",
         "sharp": "^0.35.3"
     }
 }
